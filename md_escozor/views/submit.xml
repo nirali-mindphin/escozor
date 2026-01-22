@@ -1,0 +1,295 @@
+<odoo>
+    <template id="team_inherit" inherit_id="website_helpdesk.team">
+        <xpath expr="//div[@class='row mb16']" position="replace">
+
+            <t t-set="pageName" t-value="'submit_ticket'" />
+
+            <section class="pt-5 pb-5">
+                <div class="container">
+
+                    <form id="helpdesk_ticket_form"
+                        action="/helpdesk/submit"
+                        method="post"
+                        enctype="multipart/form-data">
+
+
+                        <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                        <input type="hidden" name="name" value="Website Warranty Registration"/>
+                        <input type="hidden" name="team_id" t-att-value="team.id"/>
+
+
+                        <!-- HEADER -->
+                        <div class="row mb-4">
+                            <div class="col-12">
+                                <h5 class="mb-3">Warranty Registration</h5>
+                                <p class="text-muted">
+                                    Visit charges Rs. 500 applicable even under warranty only parts are free.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- ORDER SOURCE (RADIO INSTEAD OF PILLS) -->
+                        <div class="row mb-4">
+                            <div class="col-12">
+                                <label class="form-label fw-semibold mb-2">Order Source *</label>
+
+                                <div class="d-flex gap-4">
+                                    <label class="form-check">
+                                        <input class="form-check-input order-source"
+                                            type="radio"
+                                            name="order_source"
+                                            value="amazon"
+                                            checked="checked"/>
+                                        Amazon
+                                    </label>
+
+                                    <label class="form-check">
+                                        <input class="form-check-input order-source"
+                                            type="radio"
+                                            name="order_source"
+                                            value="escozor"/>
+                                        escozor.com
+                                    </label>
+
+                                    <label class="form-check">
+                                        <input class="form-check-input order-source"
+                                            type="radio"
+                                            name="order_source"
+                                            value="dealer"/>
+                                        Dealer
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- AMAZON -->
+                        <div class="row mb-4 order-source-block" data-source="amazon">
+                            <div class="col-12">
+                                <p class="text-muted small">
+                                    For Amazon order click here submit your ratings
+                                </p>
+                                <label class="form-label fw-semibold">Order Number *</label>
+                                <input type="text"
+                                    name="amazon_order_number"
+                                    class="form-control bg-light"
+                                    placeholder="Amazon order number"/>
+                            </div>
+                        </div>
+
+                        <!-- DENLER -->
+                        <div class="row mb-4 order-source-block d-none" data-source="escozor">
+                            <div class="col-12">
+                                <label class="form-label fw-semibold">Order Number *</label>
+                                <input type="text"
+                                    name="escozor_order_number"
+                                    class="form-control bg-light"
+                                    placeholder="escozor.com order number, check your email or shop.escozor.in My Account page"/>
+                            </div>
+                        </div>
+
+                        <!-- DEALER -->
+                        <div class="row mb-4 order-source-block d-none" data-source="dealer">
+                            <div class="col-12">
+                                <label class="form-label fw-semibold">Dealer Name *</label>
+                                <input type="text"
+                                    name="dealer_name"
+                                    class="form-control bg-light"
+                                    placeholder="Dealer name"/>
+                            </div>
+
+                            <div class="col-12">
+                                <label class="form-label fw-semibold">Order Number *</label>
+                                <input type="text"
+                                    name="dealer_order_number"
+                                    class="form-control bg-light"
+                                    placeholder="escozor.com order number,"/>
+                            </div>
+                        </div>
+
+                        <!-- CONTACT -->
+                        <div class="row g-3 mb-4">
+                            <div class="col-md-4">
+                                <input type="text" name="customer_name" class="form-control bg-light" placeholder="Name"/>
+                            </div>
+                            <div class="col-md-4">
+                                <input type="text" name="mobile" class="form-control bg-light" placeholder="Mobile"/>
+                            </div>
+                            <div class="col-md-4">
+                                <input type="email" name="email" class="form-control bg-light" placeholder="Email"/>
+                            </div>
+
+                            <div class="col-12">
+                                <label class="form-label fw-semibold">City *</label>
+                                <input type="text" name="city" class="form-control bg-light" placeholder="City"/>
+                            </div>
+                        </div>
+
+                        <!-- INSTALLER & MODEL -->
+                        <div class="row g-3 mb-4">
+                            <div class="col-12">
+                                <label class="form-label fw-semibold">Installer Name *</label>
+                                <input type="text" name="installer_name" class="form-control bg-light" placeholder="Installer Name"/>
+                            </div>
+
+                            <div class="col-12">
+                                <label class="form-label fw-semibold">Model Number *</label>
+                                <input type="text" name="model_number" class="form-control bg-light" placeholder="Model Number"/>
+                            </div>
+                        </div>
+
+                        <!-- PURCHASE / INVOICE -->
+                        <div class="row g-3 mb-4">
+                            <div class="col-md-4">
+                                <label class="form-label fw-semibold">Purchase Date</label>
+                                <input type="date" name="purchase_date" class="form-control bg-light"/>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label fw-semibold">Invoice Date</label>
+                                <input type="date" name="invoice_date" class="form-control bg-light"/>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label fw-semibold">Invoice Number</label>
+                                <input type="text" name="invoice_number" class="form-control bg-light"/>
+                            </div>
+
+                            <div class="col-12">
+                                <label class="form-label fw-semibold">Upload Invoice copy</label>
+                                <input type="file" name="invoice_file" class="form-control"/>
+                            </div>
+                        </div>
+
+                        <!-- PRODUCT RATING -->
+                        <div class="row mb-5">
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold mb-3">
+                                    Rate Product <span class="text-danger">*</span>
+                                </label>
+
+                                <div class="d-flex flex-column gap-2">
+                                    <t t-foreach="[1,2,3,4,5]" t-as="r">
+                                        <label class="d-flex align-items-center gap-2">
+                                            <input type="radio"
+                                                name="product_rating"
+                                                t-att-value="r"
+                                                class="form-check-input"/>
+                                            <span class="text-warning fs-5">
+                                                <t t-esc="'★' * r"/>
+                                            </span>
+                                        </label>
+                                    </t>
+                                </div>
+                            </div>
+
+                            <!-- INSTALLER RATING -->
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold mb-3">
+                                    Rate Installer <span class="text-danger">*</span>
+                                </label>
+
+                                <div class="d-flex flex-column gap-2">
+                                    <t t-foreach="[1,2,3,4,5]" t-as="r">
+                                        <label class="d-flex align-items-center gap-2">
+                                            <input type="radio"
+                                                name="installer_rating"
+                                                t-att-value="r"
+                                                class="form-check-input"/>
+                                            <span class="text-warning fs-5">
+                                                <t t-esc="'★' * r"/>
+                                            </span>
+                                        </label>
+                                    </t>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- FEEDBACK -->
+                        <div class="row mb-4">
+                            <div class="col-12">
+                                <textarea name="feedback"
+                                    class="form-control bg-light"
+                                    rows="4"
+                                    placeholder="Feedback"></textarea>
+                            </div>
+                        </div>
+
+                        <!-- LOCK STATUS -->
+                        <div class="row mb-4">
+                            <div class="col-12">
+                                <label class="form-label fw-semibold">Lock configuration Status *</label>
+
+                                <div class="form-check">
+                                    <input class="form-check-input"
+                                        type="radio"
+                                        name="lock_status"
+                                        value="done"/>
+                                    Lock configuration Done
+                                </div>
+
+                                <div class="form-check">
+                                    <input class="form-check-input"
+                                        type="radio"
+                                        name="lock_status"
+                                        value="pending"/>
+                                    Configuration Pending
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- EMERGENCY DECLARATION -->
+                        <div class="row mb-4">
+                            <div class="col-12">
+                                <label class="form-check-label">For Emergency</label>
+                                <div class="form-check">
+                                    <input class="form-check-input"
+                                        type="checkbox"
+                                        name="emergency_ack"/>
+                                    <label class="form-check-label small">
+                                        I will keep the mechanical key out of home like in car or office
+                                        in case of emergency opening required. I am also aware of how
+                                        to unlock my denler lock using power bank if battery is discharged.
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- INSTALLED LOCK PHOTO -->
+                        <div class="row mb-4">
+                            <div class="col-12">
+                                <input type="file"
+                                    name="installed_lock_photo"
+                                    class="form-control"/>
+                                <label class="form-label fw-semibold">Upload installed lock photo</label>
+                            </div>
+                        </div>
+
+                        <!-- AGREEMENTS + SUBMIT -->
+                        <div class="s_website_form">
+                            <div class="form-check">
+                                <input type="checkbox" class="form-check-input agree-check"/>
+                                <label>I confirm product is installed as per company guidelines</label>
+                            </div>
+
+                            <div class="form-check">
+                                <input type="checkbox" class="form-check-input agree-check"/>
+                                <label>I have read &amp; accepted Warranty Terms &amp; Conditions</label>
+                            </div>
+
+                            <div class="form-check">
+                                <input type="checkbox" class="form-check-input agree-check"/>
+                                <label>I understand physical damage, water ingress, and misuse are not covered</label>
+                            </div>
+
+                            <button type="submit"
+                                    class="btn btn-primary s_website_form_send">
+                                Submit
+                            </button>
+                        </div>
+
+
+                    </form>
+                </div>
+            </section>
+
+        </xpath>
+    </template>
+</odoo>

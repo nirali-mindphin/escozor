@@ -1,0 +1,91 @@
+<odoo>
+    <record id="helpdesk_ticket_form_inherit_warranty" model="ir.ui.view">
+        <field name="name">helpdesk.ticket.form.warranty</field>
+        <field name="model">helpdesk.ticket</field>
+        <field name="inherit_id" ref="helpdesk.helpdesk_ticket_view_form"/>
+        <field name="arch" type="xml">
+
+            <!-- Insert after main description -->
+            <xpath expr="//sheet/notebook" position="inside">
+
+                <!-- ========================= -->
+                <!-- Warranty Information Tab -->
+                <!-- ========================= -->
+                <page string="Warranty Details">
+
+                    <!-- Order Source -->
+                    <group>
+                        <group>
+                            <field name="order_source"/>
+                            <field name="order_number"/>
+                            <field name="dealer_name"
+                                invisible="order_source != 'dealer'"/>
+                        </group>
+
+                        <group>
+                            <field name="customer_name"/>
+                            <field name="mobile"/>
+                            <field name="city"/>
+                        </group>
+                    </group>
+
+                    <!-- Installer / Model -->
+                    <group string="Installation Details">
+                        <group>
+                            <field name="installer_name"/>
+                            <field name="model_number"/>
+                        </group>
+                    </group>
+
+                    <!-- Purchase / Invoice -->
+                    <group string="Purchase and Invoice">
+                        <group>
+                            <field name="purchase_date"/>
+                            <field name="invoice_date"/>
+                            <field name="invoice_number"/>
+                        </group>
+                    </group>
+
+                    <!-- Ratings -->
+                    <group string="Ratings">
+                        <group>
+                            <field name="product_rating" widget="radio"/>
+                        </group>
+                        <group>
+                            <field name="installer_rating" widget="radio"/>
+                        </group>
+                    </group>
+
+                    <!-- Lock Status -->
+                    <group string="Lock Configuration">
+                        <group>
+                            <field name="lock_status"/>
+                            <field name="emergency_ack"/>
+                        </group>
+                    </group>
+
+                    <!-- Feedback -->
+                    <group string="Customer Feedback"/>
+                        <field name="feedback" nolabel="1"/>
+
+                </page>
+            </xpath>
+
+        </field>
+    </record>
+
+    <record id="helpdesk_team_form_inherit_warranty" model="ir.ui.view">
+        <field name="name">helpdesk.team.form.warranty</field>
+        <field name="model">helpdesk.team</field>
+        <field name="inherit_id" ref="helpdesk.helpdesk_team_view_form"/>
+        <field name="arch" type="xml">
+
+            <xpath expr="//div[@id='website_form_channel']" position="inside">
+                <setting>
+                    <field name="is_warranty_registration_team"/>
+                </setting>
+            </xpath>
+
+        </field>
+    </record>
+</odoo>
