@@ -109,10 +109,10 @@
                         <!-- CONTACT -->
                         <div class="row g-3 mb-4">
                             <div class="col-md-4">
-                                <input type="text" name="customer_name" class="form-control bg-light" placeholder="Name"/>
+                                <input type="text" name="customer_name" class="form-control bg-light" placeholder="Name" required="required"/>
                             </div>
                             <div class="col-md-4">
-                                <input type="text" name="mobile" class="form-control bg-light" placeholder="Mobile"/>
+                                <input type="text" name="mobile" class="form-control bg-light" placeholder="Mobile" required="required"/>
                             </div>
                             <div class="col-md-4">
                                 <input type="email" name="email" class="form-control bg-light" placeholder="Email"/>
@@ -120,19 +120,19 @@
 
                             <div class="col-12">
                                 <label class="form-label fw-semibold">City *</label>
-                                <input type="text" name="city" class="form-control bg-light" placeholder="City"/>
+                                <input type="text" name="city" class="form-control bg-light" placeholder="City" required="required"/>
                             </div>
                         </div>
 
                         <!-- INSTALLER & MODEL -->
                         <div class="row g-3 mb-4">
                             <div class="col-12">
-                                <label class="form-label fw-semibold">Installer Name *</label>
+                                <label class="form-label fw-semibold">Installer Name </label>
                                 <input type="text" name="installer_name" class="form-control bg-light" placeholder="Installer Name"/>
                             </div>
 
                             <div class="col-12">
-                                <label class="form-label fw-semibold">Model Number *</label>
+                                <label class="form-label fw-semibold">Model Number </label>
                                 <input type="text" name="model_number" class="form-control bg-light" placeholder="Model Number"/>
                             </div>
                         </div>
@@ -164,8 +164,29 @@
                                 <label class="form-label fw-semibold mb-3">
                                     Rate Product <span class="text-danger">*</span>
                                 </label>
+                                <div class="d-flex gap-2">
+                                    <t t-set="ratings" t-value="[{'val': 1, 'class': 'btn-danger'},
+                                                                {'val': 2, 'class': 'btn-warning'},
+                                                                {'val': 3, 'class': 'btn-info'},
+                                                                {'val': 4, 'class': 'btn-success'},
+                                                                {'val': 5, 'class': 'btn-primary'}]"/>
 
-                                <div class="d-flex flex-column gap-2">
+                                    <t t-foreach="ratings" t-as="r">
+                                        <label t-attf-for="product_rating-{{r['val']}}"
+                                               t-attf-class="btn #{r['class']} d-flex align-items-center justify-content-center rounded-3 shadow-sm"
+                                               style="min-width:50px; height:45px; cursor:pointer;  position:relative;">
+                                            <input type="radio"
+                                                   name="product_rating"
+                                                   t-att-value="r['val']"
+                                                   t-attf-id="product_rating-{{r['val']}}"
+                                                   class="d-none"/>
+                                            <span class="text-white">
+                                                <t t-esc="r['val']"/>
+                                            </span>
+                                        </label>
+                                    </t>
+                                </div>
+                                <!-- <div class="d-flex flex-column gap-2">
                                     <t t-foreach="[1,2,3,4,5]" t-as="r">
                                         <label class="d-flex align-items-center gap-2">
                                             <input type="radio"
@@ -177,7 +198,7 @@
                                             </span>
                                         </label>
                                     </t>
-                                </div>
+                                </div> -->
                             </div>
 
                             <!-- INSTALLER RATING -->
@@ -185,8 +206,30 @@
                                 <label class="form-label fw-semibold mb-3">
                                     Rate Installer <span class="text-danger">*</span>
                                 </label>
+                                <div class="d-flex gap-2">
+                                    <t t-set="ratings" t-value="[{'val': 1, 'class': 'btn-danger'},
+                                                                {'val': 2, 'class': 'btn-warning'},
+                                                                {'val': 3, 'class': 'btn-info'},
+                                                                {'val': 4, 'class': 'btn-success'},
+                                                                {'val': 5, 'class': 'btn-primary'}]"/>
 
-                                <div class="d-flex flex-column gap-2">
+                                    <t t-foreach="ratings" t-as="r">
+                                        <label t-attf-for="installer_rating-{{r['val']}}"
+                                               t-attf-class="btn #{r['class']} d-flex align-items-center justify-content-center rounded-3 shadow-sm"
+                                               style="min-width:50px; height:45px; cursor:pointer;  position:relative;">
+                                            <input type="radio"
+                                                   name="installer_rating"
+                                                   t-att-value="r['val']"
+                                                   t-attf-id="installer_rating-{{r['val']}}"
+                                                   class="d-none"/>
+                                            <span class="text-white">
+                                                <t t-esc="r['val']"/>
+                                            </span>
+                                        </label>
+                                    </t>
+                                </div>
+
+                                <!-- <div class="d-flex flex-column gap-2">
                                     <t t-foreach="[1,2,3,4,5]" t-as="r">
                                         <label class="d-flex align-items-center gap-2">
                                             <input type="radio"
@@ -198,7 +241,7 @@
                                             </span>
                                         </label>
                                     </t>
-                                </div>
+                                </div> -->
                             </div>
                         </div>
 

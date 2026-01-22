@@ -62,7 +62,7 @@ class HelpdeskWebsiteController(http.Controller):
         # ----------------------------
         vals = {
             'name': ticket_name,
-            'team_id': int(team or team_id.id),
+            'team_id': int(team.id if team.id else team_id),
             'partner_id': request.env.user.partner_id.id or False,
             'order_source': order_source,
             'order_number': order_number,
@@ -72,8 +72,8 @@ class HelpdeskWebsiteController(http.Controller):
             'city': post.get('city'),
             'installer_name': post.get('installer_name'),
             'model_number': post.get('model_number'),
-            'purchase_date': post.get('purchase_date'),
-            'invoice_date': post.get('invoice_date'),
+            'purchase_date': post.get('purchase_date') or False,
+            'invoice_date': post.get('invoice_date') or False,
             'invoice_number': post.get('invoice_number'),
             'product_rating': post.get('product_rating'),
             'installer_rating': post.get('installer_rating'),
